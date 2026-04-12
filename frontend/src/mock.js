@@ -2,21 +2,21 @@
 export const portfolioData = {
   personal: {
     name: "Danica Gonzales",
-    title: "Localization Project Assistant | Content & Coordination Support",
+    title: "Content Coordinator & Graphic Designer",
     location: "Cavite, Philippines",
     email: "gonzalesdanica47@gmail.com",
     phone: "09060264901",
-    tagline: "Detail-oriented professional with expertise in content coordination, graphic design, and cross-cultural communication.",
-    bio: "Localization Project Assistant with experience supporting Japan-facing content through visual content posting, quality checks, and structured coordination. Background in transcription accuracy and English-language customer support for a Japan-based tax refund service assisting Filipino clients. Detail-oriented, process-driven, and actively studying Japanese (beginner)."
+    tagline: "Creative professional specializing in content coordination, visual design, and cross-cultural project support.",
+    bio: "Content coordinator and graphic designer with extensive experience supporting Japan-facing content through visual content creation, quality assurance, and structured coordination. Skilled in transcription accuracy and English-language customer support for international clients. Detail-oriented, process-driven, and actively studying Japanese (beginner)."
   },
 
   skills: [
-    { name: "Attention to Detail", category: "Professional", level: 90 },
-    { name: "Task Coordination", category: "Professional", level: 85 },
-    { name: "Process-Oriented Work", category: "Professional", level: 90 },
-    { name: "Content Verification", category: "Professional", level: 85 },
-    { name: "Graphic Design", category: "Creative", level: 80 },
-    { name: "Japanese Language", category: "Language", level: 30 }
+    { name: "Attention to Detail", icon: "eye", level: 90 },
+    { name: "Task Coordination", icon: "calendar", level: 85 },
+    { name: "Process-Oriented Work", icon: "workflow", level: 90 },
+    { name: "Content Verification", icon: "check", level: 85 },
+    { name: "Graphic Design", icon: "palette", level: 80 },
+    { name: "Japanese Language", icon: "languages", level: 30 }
   ],
 
   experience: [

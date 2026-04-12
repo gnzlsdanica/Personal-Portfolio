@@ -1,10 +1,19 @@
 import React, { useState, useEffect } from 'react';
 import { portfolioData } from '../mock';
-import { Mail, Phone, MapPin, Linkedin, Download, Menu, X, Briefcase, GraduationCap, Award, ChevronRight } from 'lucide-react';
+import { Mail, Phone, MapPin, Linkedin, Download, Menu, X, Briefcase, GraduationCap, Eye, Calendar, Workflow, CheckCircle, Palette, Languages, Send, ArrowRight } from 'lucide-react';
 import { Button } from '../components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '../components/ui/card';
 import { Badge } from '../components/ui/badge';
 import { Separator } from '../components/ui/separator';
+
+const iconMap = {
+  eye: Eye,
+  calendar: Calendar,
+  workflow: Workflow,
+  check: CheckCircle,
+  palette: Palette,
+  languages: Languages
+};
 
 const Portfolio = () => {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -40,11 +49,11 @@ const Portfolio = () => {
   };
 
   return (
-    <div className="min-h-screen" style={{ fontFamily: 'Inter, sans-serif' }}>
+    <div className="min-h-screen bg-gray-50" style={{ fontFamily: 'Inter, sans-serif' }}>
       {/* Header */}
-      <header className="fixed top-0 left-0 right-0 z-50 bg-white/95 backdrop-blur-sm shadow-sm">
+      <header className="fixed top-0 left-0 right-0 z-50 bg-[#1e3a8a] shadow-lg">
         <div className="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
-          <h1 className="text-2xl font-bold" style={{ fontFamily: 'Lora, serif', color: '#2C3333' }}>
+          <h1 className="text-2xl font-bold text-white" style={{ fontFamily: 'Lora, serif' }}>
             {portfolioData.personal.name.split(' ')[0]}
           </h1>
 
@@ -54,8 +63,10 @@ const Portfolio = () => {
               <button
                 key={item}
                 onClick={() => scrollToSection(item.toLowerCase())}
-                className={`text-sm font-medium transition-colors hover:text-[#7A9B76] ${
-                  activeSection === item.toLowerCase() ? 'text-[#7A9B76]' : 'text-[#6B6B6B]'
+                className={`text-sm font-medium transition-colors ${
+                  activeSection === item.toLowerCase() 
+                    ? 'text-[#14b8a6] border-b-2 border-[#14b8a6] pb-1' 
+                    : 'text-white/80 hover:text-[#14b8a6]'
                 }`}
               >
                 {item}
@@ -65,7 +76,7 @@ const Portfolio = () => {
 
           {/* Mobile Menu Button */}
           <button
-            className="md:hidden text-[#2C3333]"
+            className="md:hidden text-white"
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
           >
             {mobileMenuOpen ? <X size={24} /> : <Menu size={24} />}
@@ -74,13 +85,13 @@ const Portfolio = () => {
 
         {/* Mobile Navigation */}
         {mobileMenuOpen && (
-          <nav className="md:hidden bg-white border-t border-gray-200 px-6 py-4 flex flex-col gap-4">
+          <nav className="md:hidden bg-[#1e3a8a] border-t border-white/10 px-6 py-4 flex flex-col gap-4">
             {['Home', 'About', 'Skills', 'Experience', 'Education', 'Contact'].map((item) => (
               <button
                 key={item}
                 onClick={() => scrollToSection(item.toLowerCase())}
-                className={`text-left text-sm font-medium transition-colors hover:text-[#7A9B76] ${
-                  activeSection === item.toLowerCase() ? 'text-[#7A9B76]' : 'text-[#6B6B6B]'
+                className={`text-left text-sm font-medium transition-colors ${
+                  activeSection === item.toLowerCase() ? 'text-[#14b8a6]' : 'text-white/80'
                 }`}
               >
                 {item}
@@ -90,173 +101,201 @@ const Portfolio = () => {
         )}
       </header>
 
-      {/* Hero Section */}
-      <section
-        id="home"
-        className="pt-32 pb-20 px-6"
-        style={{
-          background: 'linear-gradient(135deg, #8BA888 0%, #FAF8F5 100%)'
-        }}
-      >
+      {/* Hero Section - New Layout */}
+      <section id="home" className="pt-32 pb-20 px-6 bg-gradient-to-br from-[#1e3a8a] to-[#2563eb]">
         <div className="max-w-7xl mx-auto">
-          <div className="max-w-3xl">
-            <h1
-              className="text-5xl md:text-6xl lg:text-7xl font-bold mb-6 text-[#2C3333] leading-tight"
-              style={{ fontFamily: 'Lora, serif' }}
-            >
-              {portfolioData.personal.name}
-            </h1>
-            <p className="text-xl md:text-2xl text-[#6B6B6B] mb-8">
-              {portfolioData.personal.title}
-            </p>
-            <p className="text-lg text-[#3A3A3A] mb-10 leading-relaxed max-w-2xl">
-              {portfolioData.personal.tagline}
-            </p>
-            <div className="flex flex-wrap gap-4">
-              <Button
-                onClick={() => scrollToSection('contact')}
-                className="bg-[#7A9B76] hover:bg-[#6B8A67] text-white px-8 py-6 text-base transition-all hover:shadow-lg hover:translate-y-[-2px]"
-              >
-                Get In Touch
-              </Button>
-              <Button
-                variant="outline"
-                className="border-2 border-[#7A9B76] text-[#7A9B76] hover:bg-[#7A9B76] hover:text-white px-8 py-6 text-base transition-all"
-              >
-                <Download className="mr-2" size={18} />
-                Download Resume
-              </Button>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* About Section */}
-      <section id="about" className="py-24 px-6 bg-white">
-        <div className="max-w-7xl mx-auto">
-          <h2
-            className="text-4xl md:text-5xl font-bold mb-12 text-[#2C3333]"
-            style={{ fontFamily: 'Lora, serif' }}
-          >
-            About Me
-          </h2>
-          <div className="grid md:grid-cols-2 gap-12 items-start">
+          <div className="grid md:grid-cols-2 gap-12 items-center">
             <div>
-              <p className="text-lg text-[#3A3A3A] leading-relaxed mb-6">
-                {portfolioData.personal.bio}
+              <div className="inline-block mb-4">
+                <Badge className="bg-[#14b8a6] text-white px-4 py-2 text-sm">
+                  Available for Opportunities
+                </Badge>
+              </div>
+              <h1
+                className="text-5xl md:text-6xl font-bold mb-6 text-white leading-tight"
+                style={{ fontFamily: 'Lora, serif' }}
+              >
+                {portfolioData.personal.name}
+              </h1>
+              <p className="text-2xl text-[#14b8a6] mb-6 font-semibold">
+                {portfolioData.personal.title}
               </p>
-              <div className="flex flex-col gap-3 mt-8">
-                <div className="flex items-center gap-3 text-[#6B6B6B]">
-                  <MapPin size={20} className="text-[#7A9B76]" />
+              <p className="text-lg text-white/90 mb-10 leading-relaxed">
+                {portfolioData.personal.tagline}
+              </p>
+              <div className="flex flex-wrap gap-4">
+                <Button
+                  onClick={() => scrollToSection('contact')}
+                  className="bg-[#14b8a6] hover:bg-[#0d9488] text-white px-8 py-6 text-base transition-all hover:shadow-xl"
+                >
+                  <Send className="mr-2" size={18} />
+                  Get In Touch
+                </Button>
+                <Button
+                  variant="outline"
+                  className="border-2 border-white text-white hover:bg-white hover:text-[#1e3a8a] px-8 py-6 text-base transition-all"
+                >
+                  <Download className="mr-2" size={18} />
+                  Download CV
+                </Button>
+              </div>
+            </div>
+            
+            {/* Right side - Contact Quick Info */}
+            <div className="bg-white/10 backdrop-blur-sm rounded-2xl p-8 border border-white/20">
+              <h3 className="text-xl font-semibold text-white mb-6">Quick Contact</h3>
+              <div className="space-y-4">
+                <div className="flex items-center gap-3 text-white/90">
+                  <div className="bg-[#14b8a6] p-2 rounded-lg">
+                    <MapPin size={20} />
+                  </div>
                   <span>{portfolioData.personal.location}</span>
                 </div>
-                <div className="flex items-center gap-3 text-[#6B6B6B]">
-                  <Mail size={20} className="text-[#7A9B76]" />
-                  <span>{portfolioData.personal.email}</span>
+                <div className="flex items-center gap-3 text-white/90">
+                  <div className="bg-[#14b8a6] p-2 rounded-lg">
+                    <Mail size={20} />
+                  </div>
+                  <a href={`mailto:${portfolioData.personal.email}`} className="hover:text-[#14b8a6] transition-colors">
+                    {portfolioData.personal.email}
+                  </a>
                 </div>
-                <div className="flex items-center gap-3 text-[#6B6B6B]">
-                  <Phone size={20} className="text-[#7A9B76]" />
-                  <span>{portfolioData.personal.phone}</span>
+                <div className="flex items-center gap-3 text-white/90">
+                  <div className="bg-[#14b8a6] p-2 rounded-lg">
+                    <Phone size={20} />
+                  </div>
+                  <a href={`tel:${portfolioData.personal.phone}`} className="hover:text-[#14b8a6] transition-colors">
+                    {portfolioData.personal.phone}
+                  </a>
                 </div>
               </div>
             </div>
-            <div className="bg-[#FAF8F5] rounded-lg p-8">
-              <h3 className="text-2xl font-semibold mb-6 text-[#2C3333]" style={{ fontFamily: 'Lora, serif' }}>
-                What I Bring
-              </h3>
-              <ul className="space-y-4">
-                {[
-                  'Cross-cultural communication expertise (Japan-Philippines)',
-                  'Meticulous attention to detail in all deliverables',
-                  'Strong coordination and project support skills',
-                  'Bilingual capabilities (English + beginner Japanese)',
-                  'Proven track record in remote collaboration'
-                ].map((item, index) => (
-                  <li key={index} className="flex items-start gap-3">
-                    <ChevronRight className="text-[#7A9B76] mt-1 flex-shrink-0" size={20} />
-                    <span className="text-[#3A3A3A]">{item}</span>
-                  </li>
-                ))}
-              </ul>
+          </div>
+        </div>
+      </section>
+
+      {/* About Section - New Layout */}
+      <section id="about" className="py-24 px-6 bg-white">
+        <div className="max-w-7xl mx-auto">
+          <div className="text-center mb-16">
+            <h2
+              className="text-4xl md:text-5xl font-bold mb-4 text-[#1e3a8a]"
+              style={{ fontFamily: 'Lora, serif' }}
+            >
+              About Me
+            </h2>
+            <div className="w-24 h-1 bg-[#14b8a6] mx-auto rounded"></div>
+          </div>
+          
+          <div className="max-w-4xl mx-auto">
+            <p className="text-lg text-gray-700 leading-relaxed mb-12 text-center">
+              {portfolioData.personal.bio}
+            </p>
+            
+            <div className="grid md:grid-cols-3 gap-6">
+              {[
+                { title: 'Cross-Cultural Expertise', desc: 'Japan-Philippines collaboration experience' },
+                { title: 'Detail-Oriented', desc: 'Meticulous in all deliverables and processes' },
+                { title: 'Remote Ready', desc: 'Proven track record in remote collaboration' }
+              ].map((item, index) => (
+                <Card key={index} className="border-2 border-[#14b8a6]/20 hover:border-[#14b8a6] hover:shadow-lg transition-all">
+                  <CardContent className="pt-6 text-center">
+                    <h3 className="font-semibold text-lg text-[#1e3a8a] mb-2">{item.title}</h3>
+                    <p className="text-gray-600 text-sm">{item.desc}</p>
+                  </CardContent>
+                </Card>
+              ))}
             </div>
           </div>
         </div>
       </section>
 
-      {/* Skills Section */}
-      <section id="skills" className="py-24 px-6 bg-[#FAF8F5]">
+      {/* Skills Section - New Layout (Icon-based grid) */}
+      <section id="skills" className="py-24 px-6 bg-gray-50">
         <div className="max-w-7xl mx-auto">
-          <h2
-            className="text-4xl md:text-5xl font-bold mb-12 text-[#2C3333]"
-            style={{ fontFamily: 'Lora, serif' }}
-          >
-            Skills & Expertise
-          </h2>
-          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
-            {portfolioData.skills.map((skill, index) => (
-              <Card
-                key={index}
-                className="border-none shadow-md hover:shadow-xl transition-all hover:translate-y-[-4px] bg-white"
-              >
-                <CardHeader>
-                  <CardTitle className="text-xl text-[#2C3333]">{skill.name}</CardTitle>
-                  <Badge className="w-fit mt-2 bg-[#E8C4A0] text-[#2C3333] hover:bg-[#D4A59A]">
-                    {skill.category}
-                  </Badge>
-                </CardHeader>
-                <CardContent>
-                  <div className="w-full bg-gray-200 rounded-full h-2.5">
-                    <div
-                      className="bg-[#7A9B76] h-2.5 rounded-full transition-all duration-1000"
-                      style={{ width: `${skill.level}%` }}
-                    ></div>
-                  </div>
-                  <p className="text-sm text-[#6B6B6B] mt-2">{skill.level}% Proficiency</p>
-                </CardContent>
-              </Card>
-            ))}
+          <div className="text-center mb-16">
+            <h2
+              className="text-4xl md:text-5xl font-bold mb-4 text-[#1e3a8a]"
+              style={{ fontFamily: 'Lora, serif' }}
+            >
+              Skills & Expertise
+            </h2>
+            <div className="w-24 h-1 bg-[#14b8a6] mx-auto rounded"></div>
+          </div>
+          
+          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-8">
+            {portfolioData.skills.map((skill, index) => {
+              const IconComponent = iconMap[skill.icon] || Eye;
+              return (
+                <Card
+                  key={index}
+                  className="border-none shadow-lg hover:shadow-2xl transition-all hover:translate-y-[-8px] bg-white group"
+                >
+                  <CardContent className="pt-8 pb-6 text-center">
+                    <div className="bg-gradient-to-br from-[#1e3a8a] to-[#2563eb] w-16 h-16 rounded-xl flex items-center justify-center mx-auto mb-4 group-hover:scale-110 transition-transform">
+                      <IconComponent className="text-white" size={28} />
+                    </div>
+                    <h3 className="font-semibold text-xl text-[#1e3a8a] mb-3">{skill.name}</h3>
+                    <div className="flex items-center justify-center gap-2">
+                      <div className="flex-1 bg-gray-200 rounded-full h-2 max-w-[120px]">
+                        <div
+                          className="bg-gradient-to-r from-[#14b8a6] to-[#0d9488] h-2 rounded-full transition-all duration-1000"
+                          style={{ width: `${skill.level}%` }}
+                        ></div>
+                      </div>
+                      <span className="text-sm font-medium text-[#14b8a6]">{skill.level}%</span>
+                    </div>
+                  </CardContent>
+                </Card>
+              );
+            })}
           </div>
         </div>
       </section>
 
-      {/* Experience Section */}
+      {/* Experience Section - Card Layout */}
       <section id="experience" className="py-24 px-6 bg-white">
         <div className="max-w-7xl mx-auto">
-          <h2
-            className="text-4xl md:text-5xl font-bold mb-12 text-[#2C3333]"
-            style={{ fontFamily: 'Lora, serif' }}
-          >
-            Work Experience
-          </h2>
-          <div className="space-y-8">
+          <div className="text-center mb-16">
+            <h2
+              className="text-4xl md:text-5xl font-bold mb-4 text-[#1e3a8a]"
+              style={{ fontFamily: 'Lora, serif' }}
+            >
+              Work Experience
+            </h2>
+            <div className="w-24 h-1 bg-[#14b8a6] mx-auto rounded"></div>
+          </div>
+          
+          <div className="grid lg:grid-cols-2 gap-8">
             {portfolioData.experience.map((exp, index) => (
               <Card
                 key={exp.id}
-                className="border-l-4 border-l-[#7A9B76] shadow-md hover:shadow-xl transition-all"
+                className="border-none shadow-lg hover:shadow-2xl transition-all group bg-gradient-to-br from-white to-gray-50"
               >
-                <CardHeader>
-                  <div className="flex flex-col md:flex-row md:justify-between md:items-start gap-4">
-                    <div>
-                      <CardTitle className="text-2xl text-[#2C3333] mb-2">{exp.title}</CardTitle>
-                      <CardDescription className="text-lg">
-                        <span className="font-semibold text-[#7A9B76]">{exp.company}</span>
-                        <span className="text-[#6B6B6B]"> • {exp.location}</span>
-                      </CardDescription>
+                <CardHeader className="pb-4">
+                  <div className="flex items-start justify-between mb-3">
+                    <div className="bg-gradient-to-br from-[#1e3a8a] to-[#2563eb] p-3 rounded-xl group-hover:scale-110 transition-transform">
+                      <Briefcase className="text-white" size={24} />
                     </div>
-                    <div className="flex flex-col items-end gap-2">
-                      <Badge className="bg-[#8BA888] text-white">{exp.type}</Badge>
-                      <span className="text-sm text-[#6B6B6B]">
-                        {exp.startDate} - {exp.endDate}
-                      </span>
-                    </div>
+                    <Badge className="bg-[#14b8a6] text-white">{exp.type}</Badge>
                   </div>
+                  <CardTitle className="text-2xl text-[#1e3a8a] mb-2">{exp.title}</CardTitle>
+                  <CardDescription className="text-base">
+                    <span className="font-semibold text-[#14b8a6]">{exp.company}</span>
+                  </CardDescription>
+                  <div className="flex items-center gap-2 text-sm text-gray-600 mt-2">
+                    <MapPin size={16} />
+                    <span>{exp.location}</span>
+                  </div>
+                  <p className="text-sm text-gray-500 mt-1">
+                    {exp.startDate} - {exp.endDate}
+                  </p>
                 </CardHeader>
                 <CardContent>
-                  <ul className="space-y-3">
+                  <ul className="space-y-2">
                     {exp.responsibilities.map((resp, idx) => (
-                      <li key={idx} className="flex items-start gap-3">
-                        <Briefcase className="text-[#7A9B76] mt-1 flex-shrink-0" size={18} />
-                        <span className="text-[#3A3A3A]">{resp}</span>
+                      <li key={idx} className="flex items-start gap-2 text-gray-700">
+                        <ArrowRight className="text-[#14b8a6] mt-1 flex-shrink-0" size={16} />
+                        <span className="text-sm">{resp}</span>
                       </li>
                     ))}
                   </ul>
@@ -268,36 +307,38 @@ const Portfolio = () => {
       </section>
 
       {/* Education Section */}
-      <section id="education" className="py-24 px-6 bg-[#FAF8F5]">
+      <section id="education" className="py-24 px-6 bg-gray-50">
         <div className="max-w-7xl mx-auto">
-          <h2
-            className="text-4xl md:text-5xl font-bold mb-12 text-[#2C3333]"
-            style={{ fontFamily: 'Lora, serif' }}
-          >
-            Education
-          </h2>
-          <div className="grid gap-6">
+          <div className="text-center mb-16">
+            <h2
+              className="text-4xl md:text-5xl font-bold mb-4 text-[#1e3a8a]"
+              style={{ fontFamily: 'Lora, serif' }}
+            >
+              Education
+            </h2>
+            <div className="w-24 h-1 bg-[#14b8a6] mx-auto rounded"></div>
+          </div>
+          
+          <div className="max-w-3xl mx-auto">
             {portfolioData.education.map((edu, index) => (
               <Card
                 key={index}
-                className="border-none shadow-md hover:shadow-xl transition-all bg-white"
+                className="border-none shadow-xl bg-gradient-to-br from-[#1e3a8a] to-[#2563eb] text-white"
               >
                 <CardHeader>
-                  <div className="flex items-start gap-4">
-                    <div className="bg-[#8BA888] p-3 rounded-lg">
-                      <GraduationCap className="text-white" size={28} />
+                  <div className="flex items-start gap-6">
+                    <div className="bg-[#14b8a6] p-4 rounded-xl">
+                      <GraduationCap size={32} />
                     </div>
                     <div className="flex-1">
-                      <CardTitle className="text-2xl text-[#2C3333] mb-2">{edu.degree}</CardTitle>
-                      <CardDescription className="text-lg text-[#7A9B76] font-semibold">
+                      <CardTitle className="text-3xl mb-3">{edu.degree}</CardTitle>
+                      <CardDescription className="text-xl text-[#14b8a6] font-semibold">
                         {edu.school}
                       </CardDescription>
+                      <p className="text-white/90 mt-4">{edu.description}</p>
                     </div>
                   </div>
                 </CardHeader>
-                <CardContent>
-                  <p className="text-[#3A3A3A]">{edu.description}</p>
-                </CardContent>
               </Card>
             ))}
           </div>
@@ -306,82 +347,105 @@ const Portfolio = () => {
 
       {/* Contact Section */}
       <section id="contact" className="py-24 px-6 bg-white">
-        <div className="max-w-4xl mx-auto text-center">
-          <h2
-            className="text-4xl md:text-5xl font-bold mb-6 text-[#2C3333]"
-            style={{ fontFamily: 'Lora, serif' }}
-          >
-            Let's Work Together
-          </h2>
-          <p className="text-lg text-[#6B6B6B] mb-12 max-w-2xl mx-auto">
-            I'm currently open to new opportunities in content coordination, localization, and graphic design. 
-            Feel free to reach out!
-          </p>
-          <div className="grid sm:grid-cols-2 gap-6 mb-12">
-            <Card className="border-2 border-[#7A9B76] hover:shadow-lg transition-all">
-              <CardContent className="pt-6">
-                <Mail className="text-[#7A9B76] mx-auto mb-4" size={32} />
-                <h3 className="font-semibold text-lg mb-2 text-[#2C3333]">Email</h3>
+        <div className="max-w-4xl mx-auto">
+          <div className="text-center mb-16">
+            <h2
+              className="text-4xl md:text-5xl font-bold mb-4 text-[#1e3a8a]"
+              style={{ fontFamily: 'Lora, serif' }}
+            >
+              Let's Connect
+            </h2>
+            <div className="w-24 h-1 bg-[#14b8a6] mx-auto rounded mb-6"></div>
+            <p className="text-lg text-gray-600 max-w-2xl mx-auto">
+              I'm currently open to new opportunities in content coordination, graphic design, and localization. 
+              Let's create something amazing together!
+            </p>
+          </div>
+          
+          <div className="grid sm:grid-cols-3 gap-6 mb-12">
+            <Card className="border-2 border-[#14b8a6] hover:shadow-xl transition-all group">
+              <CardContent className="pt-8 pb-6 text-center">
+                <div className="bg-gradient-to-br from-[#1e3a8a] to-[#2563eb] w-14 h-14 rounded-xl flex items-center justify-center mx-auto mb-4 group-hover:scale-110 transition-transform">
+                  <Mail className="text-white" size={24} />
+                </div>
+                <h3 className="font-semibold text-base mb-2 text-[#1e3a8a]">Email</h3>
                 <a
                   href={`mailto:${portfolioData.personal.email}`}
-                  className="text-[#6B6B6B] hover:text-[#7A9B76] transition-colors"
+                  className="text-sm text-gray-600 hover:text-[#14b8a6] transition-colors break-all"
                 >
                   {portfolioData.personal.email}
                 </a>
               </CardContent>
             </Card>
-            <Card className="border-2 border-[#7A9B76] hover:shadow-lg transition-all">
-              <CardContent className="pt-6">
-                <Phone className="text-[#7A9B76] mx-auto mb-4" size={32} />
-                <h3 className="font-semibold text-lg mb-2 text-[#2C3333]">Phone</h3>
+            
+            <Card className="border-2 border-[#14b8a6] hover:shadow-xl transition-all group">
+              <CardContent className="pt-8 pb-6 text-center">
+                <div className="bg-gradient-to-br from-[#1e3a8a] to-[#2563eb] w-14 h-14 rounded-xl flex items-center justify-center mx-auto mb-4 group-hover:scale-110 transition-transform">
+                  <Phone className="text-white" size={24} />
+                </div>
+                <h3 className="font-semibold text-base mb-2 text-[#1e3a8a]">Phone</h3>
                 <a
                   href={`tel:${portfolioData.personal.phone}`}
-                  className="text-[#6B6B6B] hover:text-[#7A9B76] transition-colors"
+                  className="text-sm text-gray-600 hover:text-[#14b8a6] transition-colors"
                 >
                   {portfolioData.personal.phone}
                 </a>
               </CardContent>
             </Card>
+            
+            <Card className="border-2 border-[#14b8a6] hover:shadow-xl transition-all group">
+              <CardContent className="pt-8 pb-6 text-center">
+                <div className="bg-gradient-to-br from-[#1e3a8a] to-[#2563eb] w-14 h-14 rounded-xl flex items-center justify-center mx-auto mb-4 group-hover:scale-110 transition-transform">
+                  <MapPin className="text-white" size={24} />
+                </div>
+                <h3 className="font-semibold text-base mb-2 text-[#1e3a8a]">Location</h3>
+                <p className="text-sm text-gray-600">{portfolioData.personal.location}</p>
+              </CardContent>
+            </Card>
           </div>
-          <Button
-            className="bg-[#7A9B76] hover:bg-[#6B8A67] text-white px-10 py-6 text-lg transition-all hover:shadow-lg hover:translate-y-[-2px]"
-            onClick={() => window.location.href = `mailto:${portfolioData.personal.email}`}
-          >
-            Send Message
-          </Button>
+          
+          <div className="text-center">
+            <Button
+              className="bg-gradient-to-r from-[#1e3a8a] to-[#2563eb] hover:from-[#14b8a6] hover:to-[#0d9488] text-white px-12 py-6 text-lg transition-all hover:shadow-xl hover:scale-105"
+              onClick={() => window.location.href = `mailto:${portfolioData.personal.email}`}
+            >
+              <Send className="mr-2" size={20} />
+              Send Me a Message
+            </Button>
+          </div>
         </div>
       </section>
 
       {/* Footer */}
-      <footer className="bg-[#2C3333] text-white py-12 px-6">
+      <footer className="bg-gradient-to-r from-[#1e3a8a] to-[#2563eb] text-white py-12 px-6">
         <div className="max-w-7xl mx-auto">
           <div className="flex flex-col md:flex-row justify-between items-center gap-6">
-            <div>
+            <div className="text-center md:text-left">
               <h3 className="text-2xl font-bold mb-2" style={{ fontFamily: 'Lora, serif' }}>
                 {portfolioData.personal.name}
               </h3>
-              <p className="text-gray-400">{portfolioData.personal.title}</p>
+              <p className="text-white/80">{portfolioData.personal.title}</p>
             </div>
             <div className="flex gap-6">
               <a
                 href={portfolioData.socialLinks.linkedin}
-                className="text-gray-400 hover:text-[#8BA888] transition-colors"
+                className="bg-white/10 p-3 rounded-lg hover:bg-[#14b8a6] transition-all hover:scale-110"
                 aria-label="LinkedIn"
               >
                 <Linkedin size={24} />
               </a>
               <a
                 href={`mailto:${portfolioData.socialLinks.email}`}
-                className="text-gray-400 hover:text-[#8BA888] transition-colors"
+                className="bg-white/10 p-3 rounded-lg hover:bg-[#14b8a6] transition-all hover:scale-110"
                 aria-label="Email"
               >
                 <Mail size={24} />
               </a>
             </div>
           </div>
-          <Separator className="my-8 bg-gray-700" />
-          <p className="text-center text-gray-400 text-sm">
-            © {new Date().getFullYear()} {portfolioData.personal.name}. All rights reserved.
+          <Separator className="my-8 bg-white/20" />
+          <p className="text-center text-white/70 text-sm">
+            © {new Date().getFullYear()} {portfolioData.personal.name}. Crafted with passion and precision.
           </p>
         </div>
       </footer>
