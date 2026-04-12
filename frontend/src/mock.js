@@ -5,7 +5,7 @@ export const portfolioData = {
     title: "Content Coordinator & Graphic Designer",
     location: "Cavite, Philippines",
     email: "gonzalesdanica47@gmail.com",
-    phone: "09060264901",
+    phone: "+639060264901",
     tagline: "Creative professional specializing in content coordination, visual design, and structured project support.",
     bio: "Content coordinator and graphic designer with extensive experience in visual content creation, quality assurance, and structured coordination. Skilled in transcription accuracy and customer support for international clients. Detail-oriented, process-driven, and currently learning Japanese to expand cross-cultural communication capabilities."
   },
@@ -59,7 +59,7 @@ export const portfolioData = {
       current: false,
       responsibilities: [
         "Provided English-language support for a Japan-based tax refund service assisting Filipino workers",
-        "Explained processes clearly and verified information accuracy"
+        "Guided clients through processes and verified information accuracy"
       ]
     }
   ],
