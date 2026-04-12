@@ -10,6 +10,39 @@ export const portfolioData = {
     bio: "Content coordinator and graphic designer with extensive experience in visual content creation, quality assurance, and structured coordination. Skilled in transcription accuracy and customer support for international clients. Detail-oriented, process-driven, and currently learning Japanese to expand cross-cultural communication capabilities."
   },
 
+  portfolio: [
+    {
+      id: 1,
+      title: "Comprehensive Property Listing Design",
+      type: "Real Estate Content Posting",
+      client: "RAM Realty",
+      location: "Asagaya Kita, Suginami-Ku, Tokyo",
+      description: "Created detailed property listing featuring exterior photos, interior layouts, floor plans, and location mapping for rental apartment",
+      image: "https://customer-assets.emergentagent.com/job_talent-display-342/artifacts/bdnqtm7j_IMG_20251121_131229.jpg",
+      tags: ["Layout Design", "Property Listing", "Visual Content"]
+    },
+    {
+      id: 2,
+      title: "Multi-Room Apartment Showcase",
+      type: "Real Estate Content Posting",
+      client: "RAM Realty",
+      location: "Tokyo, Japan",
+      description: "Designed engaging apartment listing layout showcasing kitchen, bedrooms, living rooms, and restroom with professional photo arrangement",
+      image: "https://customer-assets.emergentagent.com/job_talent-display-342/artifacts/h7ay4sbe_IMG_20251121_131308.jpg",
+      tags: ["Photo Composition", "Content Layout", "Marketing Design"]
+    },
+    {
+      id: 3,
+      title: "Real Estate Brand Promotion",
+      type: "Marketing Material Design",
+      client: "RAM Realty",
+      location: "Tokyo, Japan",
+      description: "Created promotional material featuring high-rise properties, interior design showcase, and brand positioning for real estate services",
+      image: "https://customer-assets.emergentagent.com/job_talent-display-342/artifacts/6qs4t96a_FB_IMG_1763700944852.jpg",
+      tags: ["Brand Design", "Marketing Collateral", "Visual Identity"]
+    }
+  ],
+
   skills: [
     { name: "Attention to Detail", icon: "eye", level: 90 },
     { name: "Task Coordination", icon: "calendar", level: 85 },
@@ -76,5 +109,7 @@ export const portfolioData = {
   socialLinks: {
     linkedin: "#",
     email: "gonzalesdanica47@gmail.com"
-  }
+  },
+
+  resumeUrl: "https://customer-assets.emergentagent.com/job_talent-display-342/artifacts/ugngpf5g_Danica%20Gonzales.pdf"
 };

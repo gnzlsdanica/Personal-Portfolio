@@ -1,10 +1,11 @@
 import React, { useState, useEffect } from 'react';
 import { portfolioData } from '../mock';
-import { Mail, Phone, MapPin, Linkedin, Download, Menu, X, Briefcase, GraduationCap, Eye, Calendar, Workflow, CheckCircle, Palette, Languages, Send, Flower2, Sparkles, Heart } from 'lucide-react';
+import { Mail, Phone, MapPin, Linkedin, Download, Menu, X, Briefcase, GraduationCap, Eye, Calendar, Workflow, CheckCircle, Palette, Languages, Send, Flower2, Sparkles, Heart, Image as ImageIcon, ExternalLink } from 'lucide-react';
 import { Button } from '../components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '../components/ui/card';
 import { Badge } from '../components/ui/badge';
 import { Separator } from '../components/ui/separator';
+import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from '../components/ui/dialog';
 
 const iconMap = {
   eye: Eye,
@@ -18,6 +19,8 @@ const iconMap = {
 const Portfolio = () => {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [activeSection, setActiveSection] = useState('home');
+  const [portfolioOpen, setPortfolioOpen] = useState(false);
+  const [selectedProject, setSelectedProject] = useState(null);
 
   useEffect(() => {
     const handleScroll = () => {
@@ -75,6 +78,13 @@ const Portfolio = () => {
                 {item}
               </button>
             ))}
+            <button
+              onClick={() => setPortfolioOpen(true)}
+              className="text-sm font-medium text-[#8B7355] hover:text-[#C9A58C] transition-all flex items-center gap-1"
+            >
+              <ImageIcon size={16} />
+              Portfolio
+            </button>
           </nav>
 
           {/* Mobile Menu Button */}
@@ -100,6 +110,16 @@ const Portfolio = () => {
                 {item}
               </button>
             ))}
+            <button
+              onClick={() => {
+                setPortfolioOpen(true);
+                setMobileMenuOpen(false);
+              }}
+              className="text-left text-sm font-medium text-[#8B7355] flex items-center gap-2"
+            >
+              <ImageIcon size={16} />
+              Portfolio
+            </button>
           </nav>
         )}
       </header>
@@ -156,6 +176,7 @@ const Portfolio = () => {
               <Button
                 variant="outline"
                 className="border-2 border-[#D4A59A] text-[#8B7355] hover:bg-[#D4A59A] hover:text-white px-10 py-7 text-lg rounded-full transition-all"
+                onClick={() => window.open(portfolioData.resumeUrl, '_blank')}
               >
                 <Download className="mr-2" size={20} />
                 Download Resume
@@ -522,6 +543,102 @@ const Portfolio = () => {
           </p>
         </div>
       </footer>
+
+      {/* Portfolio Dialog */}
+      <Dialog open={portfolioOpen} onOpenChange={setPortfolioOpen}>
+        <DialogContent className="max-w-6xl max-h-[90vh] overflow-y-auto bg-[#FFF5E1]">
+          <DialogHeader>
+            <div className="flex items-center justify-center gap-3 mb-2">
+              <Flower2 className="text-[#D4A59A]" size={28} />
+              <DialogTitle className="text-3xl text-[#5D4E37]" style={{ fontFamily: 'Lora, serif' }}>
+                My Creative Work
+              </DialogTitle>
+              <Flower2 className="text-[#D4A59A]" size={28} />
+            </div>
+            <DialogDescription className="text-center text-[#8B7355]">
+              Real Estate Content Posting & Design Projects
+            </DialogDescription>
+          </DialogHeader>
+          
+          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6 mt-6">
+            {portfolioData.portfolio.map((project) => (
+              <Card
+                key={project.id}
+                className="border-none shadow-lg hover:shadow-2xl transition-all cursor-pointer group bg-white rounded-2xl overflow-hidden"
+                onClick={() => setSelectedProject(project)}
+              >
+                <div className="relative overflow-hidden">
+                  <img
+                    src={project.image}
+                    alt={project.title}
+                    className="w-full h-64 object-cover group-hover:scale-110 transition-transform duration-500"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex items-end p-4">
+                    <ExternalLink className="text-white" size={24} />
+                  </div>
+                </div>
+                <CardContent className="p-6">
+                  <Badge className="bg-gradient-to-r from-[#D4A59A] to-[#C9A58C] text-white rounded-full mb-3">
+                    {project.type}
+                  </Badge>
+                  <h3 className="font-semibold text-lg text-[#5D4E37] mb-2">{project.title}</h3>
+                  <p className="text-sm text-[#8B7355] mb-3">{project.description}</p>
+                  <div className="flex items-center gap-2 text-xs text-[#C9A58C]">
+                    <MapPin size={14} />
+                    <span>{project.location}</span>
+                  </div>
+                </CardContent>
+              </Card>
+            ))}
+          </div>
+        </DialogContent>
+      </Dialog>
+
+      {/* Project Detail Dialog */}
+      <Dialog open={!!selectedProject} onOpenChange={() => setSelectedProject(null)}>
+        <DialogContent className="max-w-4xl bg-[#FFF5E1]">
+          {selectedProject && (
+            <>
+              <DialogHeader>
+                <DialogTitle className="text-2xl text-[#5D4E37]" style={{ fontFamily: 'Lora, serif' }}>
+                  {selectedProject.title}
+                </DialogTitle>
+                <DialogDescription className="text-[#8B7355]">
+                  {selectedProject.type} • {selectedProject.client}
+                </DialogDescription>
+              </DialogHeader>
+              
+              <div className="mt-4">
+                <img
+                  src={selectedProject.image}
+                  alt={selectedProject.title}
+                  className="w-full rounded-2xl shadow-xl"
+                />
+                
+                <div className="mt-6 space-y-4">
+                  <div>
+                    <h4 className="font-semibold text-[#5D4E37] mb-2">Project Details</h4>
+                    <p className="text-[#8B7355]">{selectedProject.description}</p>
+                  </div>
+                  
+                  <div className="flex items-center gap-2 text-[#8B7355]">
+                    <MapPin size={18} className="text-[#D4A59A]" />
+                    <span>{selectedProject.location}</span>
+                  </div>
+                  
+                  <div className="flex flex-wrap gap-2">
+                    {selectedProject.tags.map((tag, index) => (
+                      <Badge key={index} className="bg-[#FAF3E0] text-[#8B7355] border border-[#D4A59A]/30">
+                        {tag}
+                      </Badge>
+                    ))}
+                  </div>
+                </div>
+              </div>
+            </>
+          )}
+        </DialogContent>
+      </Dialog>
     </div>
   );
 };
