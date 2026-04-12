@@ -91,7 +91,7 @@ export const portfolioData = {
       endDate: "Dec 2022",
       current: false,
       responsibilities: [
-        "Provided English-language support for a Japan-based tax refund service assisting Filipino workers",
+        "Provided English-language customer support for international clients including Filipino, Vietnamese, and Portuguese workers",
         "Guided clients through processes and verified information accuracy"
       ]
     }
