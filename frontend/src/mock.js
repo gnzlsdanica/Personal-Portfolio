@@ -18,7 +18,7 @@ export const portfolioData = {
       client: "RAM Realty",
       location: "Asagaya Kita, Suginami-Ku, Tokyo",
       description: "Created detailed property listing featuring exterior photos, interior layouts, floor plans, and location mapping for rental apartment",
-      image: "https://customer-assets.emergentagent.com/job_talent-display-342/artifacts/bdnqtm7j_IMG_20251121_131229.jpg",
+      image: "/portfolio1.jpg",
       tags: ["Layout Design", "Property Listing", "Visual Content"]
     },
     {
@@ -28,7 +28,7 @@ export const portfolioData = {
       client: "RAM Realty",
       location: "Tokyo, Japan",
       description: "Designed engaging apartment listing layout showcasing kitchen, bedrooms, living rooms, and restroom with professional photo arrangement",
-      image: "https://customer-assets.emergentagent.com/job_talent-display-342/artifacts/h7ay4sbe_IMG_20251121_131308.jpg",
+      image: "/portfolio2.jpg",
       tags: ["Photo Composition", "Content Layout", "Marketing Design"]
     },
     {
@@ -38,7 +38,7 @@ export const portfolioData = {
       client: "RAM Realty",
       location: "Tokyo, Japan",
       description: "Created promotional material featuring high-rise properties, interior design showcase, and brand positioning for real estate services",
-      image: "https://customer-assets.emergentagent.com/job_talent-display-342/artifacts/6qs4t96a_FB_IMG_1763700944852.jpg",
+      image: "/portfolio3.jpg",
       tags: ["Brand Design", "Marketing Collateral", "Visual Identity"]
     }
   ],
@@ -111,5 +111,5 @@ export const portfolioData = {
     email: "gonzalesdanica47@gmail.com"
   },
 
-  resumeUrl: "https://customer-assets.emergentagent.com/job_talent-display-342/artifacts/ugngpf5g_Danica%20Gonzales.pdf"
+  resumeUrl: "/resume.pdf"
 };

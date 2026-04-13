@@ -184,11 +184,11 @@ const Portfolio = () => {
             </div>
           </div>
 
-          {/* Contact Info Cards */}
+          {/* Contact Information */}
           <div className="grid sm:grid-cols-3 gap-6 max-w-4xl mx-auto mt-16">
             {[
               { icon: MapPin, label: 'Location', value: portfolioData.personal.location },
-              { icon: Mail, label: 'Email', value: portfolioData.personal.email, link: `mailto:${portfolioData.personal.email}` },
+              { icon: Mail, label: 'Email', value: portfolioData.personal.email, link: `https://mail.google.com/mail/?view=cm&to=${portfolioData.personal.email}` },
               { icon: Phone, label: 'Phone', value: portfolioData.personal.phone, link: `tel:${portfolioData.personal.phone}` }
             ].map((item, index) => (
               <Card key={index} className="border-none shadow-lg bg-white/80 backdrop-blur-sm rounded-2xl hover:shadow-xl transition-all">
@@ -198,7 +198,7 @@ const Portfolio = () => {
                   </div>
                   <p className="text-xs text-[#8B7355] mb-1 font-medium">{item.label}</p>
                   {item.link ? (
-                    <a href={item.link} className="text-sm text-[#5D4E37] hover:text-[#C9A58C] transition-colors font-medium">
+                    <a href={item.link} target="_blank" className="text-sm text-[#5D4E37] hover:text-[#C9A58C] transition-colors font-medium">
                       {item.value}
                     </a>
                   ) : (
@@ -465,7 +465,7 @@ const Portfolio = () => {
           <Card className="border-none shadow-2xl bg-gradient-to-br from-[#FFF5E1] to-[#FFE5CC] rounded-3xl p-8 mb-12">
             <div className="grid sm:grid-cols-3 gap-6">
               {[
-                { icon: Mail, label: 'Email Me', value: portfolioData.personal.email, link: `mailto:${portfolioData.personal.email}` },
+                { icon: Mail, label: 'Email Me', value: portfolioData.personal.email, link: `https://mail.google.com/mail/?view=cm&to=${portfolioData.personal.email}` },
                 { icon: Phone, label: 'Call Me', value: portfolioData.personal.phone, link: `tel:${portfolioData.personal.phone}` },
                 { icon: MapPin, label: 'Visit Me', value: portfolioData.personal.location }
               ].map((item, index) => (
@@ -477,6 +477,7 @@ const Portfolio = () => {
                   {item.link ? (
                     <a
                       href={item.link}
+                      target="_blank"
                       className="text-sm text-[#8B7355] hover:text-[#C9A58C] transition-colors break-all"
                     >
                       {item.value}
@@ -492,7 +493,7 @@ const Portfolio = () => {
           <div className="text-center">
             <Button
               className="bg-gradient-to-r from-[#D4A59A] to-[#C9A58C] hover:from-[#C9A58C] hover:to-[#D4A59A] text-white px-12 py-7 text-lg rounded-full transition-all hover:shadow-2xl hover:scale-105"
-              onClick={() => window.location.href = `mailto:${portfolioData.personal.email}`}
+              onClick={() => window.open(`https://mail.google.com/mail/?view=cm&to=${portfolioData.personal.email}`, '_blank')}
             >
               <Send className="mr-2" size={20} />
               Send Me a Message
@@ -528,7 +529,8 @@ const Portfolio = () => {
                 <Linkedin size={24} />
               </a>
               <a
-                href={`mailto:${portfolioData.socialLinks.email}`}
+                href={`https://mail.google.com/mail/?view=cm&to=${portfolioData.socialLinks.email}`}
+                target="_blank"
                 className="bg-white/20 backdrop-blur-sm p-3 rounded-full hover:bg-white/30 transition-all hover:scale-110"
                 aria-label="Email"
               >
@@ -596,7 +598,7 @@ const Portfolio = () => {
 
       {/* Project Detail Dialog */}
       <Dialog open={!!selectedProject} onOpenChange={() => setSelectedProject(null)}>
-        <DialogContent className="max-w-4xl bg-[#FFF5E1]">
+        <DialogContent className="max-w-4xl bg-[#FFF5E1] max-h-[90vh] overflow-y-auto">
           {selectedProject && (
             <>
               <DialogHeader>
@@ -612,7 +614,7 @@ const Portfolio = () => {
                 <img
                   src={selectedProject.image}
                   alt={selectedProject.title}
-                  className="w-full rounded-2xl shadow-xl"
+                  className="w-full rounded-2xl shadow-xl max-h-[60vh] object-contain"
                 />
                 
                 <div className="mt-6 space-y-4">
