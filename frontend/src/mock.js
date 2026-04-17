@@ -107,7 +107,7 @@ export const portfolioData = {
   ],
 
   socialLinks: {
-    linkedin: "#",
+    linkedin: "https://www.linkedin.com/in/danica-gonzales-089959318/",
     email: "gonzalesdanica47@gmail.com"
   },
 

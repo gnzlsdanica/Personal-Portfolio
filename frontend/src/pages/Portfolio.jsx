@@ -463,11 +463,12 @@ const Portfolio = () => {
           </div>
           
           <Card className="border-none shadow-2xl bg-gradient-to-br from-[#FFF5E1] to-[#FFE5CC] rounded-3xl p-8 mb-12">
-            <div className="grid sm:grid-cols-3 gap-6">
+            <div className="grid sm:grid-cols-4 gap-6">
               {[
                 { icon: Mail, label: 'Email Me', value: portfolioData.personal.email, link: `https://mail.google.com/mail/?view=cm&to=${portfolioData.personal.email}` },
                 { icon: Phone, label: 'Call Me', value: portfolioData.personal.phone, link: `tel:${portfolioData.personal.phone}` },
-                { icon: MapPin, label: 'Visit Me', value: portfolioData.personal.location }
+                { icon: MapPin, label: 'Visit Me', value: portfolioData.personal.location },
+                { icon: Linkedin, label: 'Connect', value: 'LinkedIn Profile', link: portfolioData.socialLinks.linkedin }
               ].map((item, index) => (
                 <div key={index} className="text-center group">
                   <div className="bg-gradient-to-br from-[#D4A59A] to-[#C9A58C] w-16 h-16 rounded-2xl flex items-center justify-center mx-auto mb-4 group-hover:scale-110 transition-transform">
@@ -523,6 +524,8 @@ const Portfolio = () => {
             <div className="flex gap-4">
               <a
                 href={portfolioData.socialLinks.linkedin}
+                target="_blank"
+                rel="noopener noreferrer"
                 className="bg-white/20 backdrop-blur-sm p-3 rounded-full hover:bg-white/30 transition-all hover:scale-110"
                 aria-label="LinkedIn"
               >
